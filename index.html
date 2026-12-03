@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+  <meta name="theme-color" content="#05060a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kool Player">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Kool Player">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-touch-fullscreen" content="yes">
+  <meta name="media-session-artwork" content="icons/icon-512.png">
+  <title>Kool Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Sora:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="noise"></span>
+  </div>
+
+  <div class="app">
+    <div class="sticky-chrome">
+      <header class="topbar">
+        <div class="brand-logo" aria-label="Koolplayer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" data-icon="note"></svg>
+            <i class="logo-ring"></i>
+          </span>
+          <span class="brand-word">
+            <span class="brand-kool">Kool</span><span class="brand-player">player</span>
+          </span>
+        </div>
+        <div class="top-actions compact">
+          <button class="icon-btn glass" id="langBtn" type="button" aria-label="Language">
+            <span id="langBtnLabel" class="lang-mini">EN</span>
+          </button>
+          <button class="icon-btn glass" id="installOpenBtn" type="button" hidden data-i18n-aria="install">
+            <svg viewBox="0 0 24 24" data-icon="install"></svg>
+          </button>
+          <button class="icon-btn glass" id="viewBtn" type="button" data-i18n-aria="viewToggle">
+            <svg viewBox="0 0 24 24" data-icon="grid"></svg>
+          </button>
+          <button class="icon-btn glass" id="btnPlaylistsOpen" type="button" data-i18n-aria="playlists">
+            <svg viewBox="0 0 24 24" data-icon="playlist"></svg>
+          </button>
+          <button class="pill solid compact-add" id="importBtn" type="button">
+            <svg class="ico sm" viewBox="0 0 24 24" data-icon="plus"></svg>
+            <span data-i18n="add">افزودن</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="controls-line chips-one-line" id="topChips">
+        <button class="chip on" data-filter="all" type="button" data-i18n="filterAll">همه</button>
+        <button class="chip" data-filter="fav" type="button" data-i18n="filterFav">علاقه‌مندی‌ها</button>
+        <button class="chip" data-filter="remix" type="button" data-i18n="filterRemix">ریمیکس</button>
+        <button class="chip" data-filter="recent" type="button" data-i18n="filterRecent">اخیراً</button>
+        <button class="chip" data-filter="top" type="button" data-i18n="filterTop">پرطرفدار</button>
+        <span id="playlistChips"></span>
+        <button class="chip" id="sortBtn" type="button" data-i18n="sortName">الفبایی</button>
+      </div>
+    </div>
+
+    <main id="library" hidden>
+      <label class="search">
+        <svg viewBox="0 0 24 24" data-icon="search"></svg>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در عنوان، خواننده، آلبوم…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      </label>
+
+      <div class="stats">
+        <span id="stats"></span>
+        <div class="stat-actions">
+          <button class="pill ghost" id="btnEqOpen" type="button">
+            <svg class="ico sm" viewBox="0 0 24 24" data-icon="eq"></svg>
+            <span id="eqChipLabel" data-i18n="eq">اکولایزر</span>
+          </button>
+          <button class="pill ghost" id="shufflePlay" type="button">
+            <svg class="ico sm" viewBox="0 0 24 24" data-icon="shuffle"></svg>
+            <span data-i18n="shufflePlay">تصادفی</span>
+          </button>
+          <button class="pill solid" id="playAll" type="button">
+            <svg class="ico sm" viewBox="0 0 24 24" data-icon="play"></svg>
+            <span data-i18n="playAll">پخش همه</span>
+          </button>
+        </div>
+      </div>
+
+      <ul class="list" id="list"></ul>
+    </main>
+
+    <section class="empty" id="empty" hidden>
+      <div class="empty-orb" aria-hidden="true"></div>
+      <div class="big"><svg viewBox="0 0 24 24" data-icon="note"></svg></div>
+      <h2 data-i18n="emptyTitle">کتابخانه‌ات خالیه</h2>
+      <p data-i18n="emptyBody">آهنگ‌هاتو از فایل‌ها یا کتابخانه موسیقی گوشی اضافه کن. فایل‌ها داخل همین مرورگر ذخیره می‌شن و بدون اینترنت هم پخش می‌شن.</p>
+      <button class="pill solid lg" id="importBtn2" type="button">
+        <svg class="ico sm" viewBox="0 0 24 24" data-icon="plus"></svg>
+        <span data-i18n="addTracks">افزودن آهنگ</span>
+      </button>
+    </section>
+  </div>
+
+  <div class="mini" id="mini" role="button" tabindex="0" data-i18n-aria="openPlayer">
+    <div class="thumb spin-target" id="miniCover"></div>
+    <div class="meta">
+      <div class="t" id="miniTitle"></div>
+      <div class="s" id="miniArtist"></div>
+    </div>
+    <button class="icon-btn glass mini-queue" id="miniQueue" type="button" data-i18n-aria="queue">
+      <svg viewBox="0 0 24 24" data-icon="queue"></svg>
+    </button>
+    <button class="icon-btn glass mini-skip" id="miniNext" type="button" data-i18n-aria="next">
+      <svg viewBox="0 0 24 24" data-icon="next"></svg>
+    </button>
+    <button class="mini-play" id="miniPlay" type="button" data-i18n-aria="playPause">
+      <svg viewBox="0 0 24 24" data-icon="play"></svg>
+    </button>
+    <div class="mini-track"><div class="fill" id="miniFill"></div></div>
+  </div>
+
+  <section class="sheet" id="sheet" aria-hidden="true" data-i18n-aria="fullPlayer">
+    <div class="np-bg" id="npBg"></div>
+    <div class="np-veil"></div>
+    <div class="sheet-inner">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-top">
+        <button class="icon-btn lg" id="closeSheet" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="chevron"></svg>
+        </button>
+        <span class="label" data-i18n="nowPlaying">در حال پخش</span>
+        <button class="icon-btn lg" id="btnQueue" type="button" data-i18n-aria="queue">
+          <svg viewBox="0 0 24 24" data-icon="queue"></svg>
+        </button>
+      </div>
+
+      <div class="cover-wrap">
+        <div class="cover-glow" id="coverGlow" aria-hidden="true"></div>
+        <div class="cover-ring r1" aria-hidden="true"></div>
+        <div class="cover-ring r2" aria-hidden="true"></div>
+        <div class="vinyl" id="vinyl" aria-hidden="true">
+          <i class="vinyl-label"></i>
+        </div>
+        <div class="cover spin-target" id="npCover"></div>
+      </div>
+
+      <div class="info">
+        <h2 id="npTitle">—</h2>
+        <p id="npArtist"></p>
+        <div class="np-meta-line" id="npMetaLine"></div>
+      </div>
+
+      <button class="viz-hit" id="vizHit" type="button" data-i18n-aria="vizToggle">
+        <canvas class="viz" id="viz" aria-hidden="true"></canvas>
+      </button>
+
+      <div class="seek-wrap" dir="ltr">
+        <input type="range" id="seek" min="0" max="0" step="0.1" value="0" data-i18n-aria="seek">
+        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      </div>
+
+      <div class="transport" dir="ltr">
+        <button class="tbtn" id="btnShuffle" type="button" data-i18n-aria="shuffle">
+          <svg viewBox="0 0 24 24" data-icon="shuffle"></svg>
+        </button>
+        <button class="tbtn skip15" id="btnBack15" type="button" data-i18n-aria="back15">
+          <span class="skip-label">−15</span>
+        </button>
+        <button class="tbtn" id="btnPrev" type="button" data-i18n-aria="prev">
+          <svg viewBox="0 0 24 24" data-icon="prev"></svg>
+        </button>
+        <button class="play-big" id="btnPlay" type="button" data-i18n-aria="playPause">
+          <svg viewBox="0 0 24 24" data-icon="play"></svg>
+        </button>
+        <button class="tbtn" id="btnNext" type="button" data-i18n-aria="next">
+          <svg viewBox="0 0 24 24" data-icon="next"></svg>
+        </button>
+        <button class="tbtn skip15" id="btnFwd15" type="button" data-i18n-aria="fwd15">
+          <span class="skip-label">+15</span>
+        </button>
+        <button class="tbtn" id="btnRepeat" type="button" data-i18n-aria="repeat">
+          <svg viewBox="0 0 24 24" data-icon="repeat"></svg>
+        </button>
+      </div>
+
+      <div class="vol-row" dir="ltr">
+        <button class="icon-btn glass vol-btn" id="btnMute" type="button" data-i18n-aria="mute">
+          <svg viewBox="0 0 24 24" data-icon="volume"></svg>
+        </button>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1" data-i18n-aria="volume">
+        <span class="vol-pct" id="volPct">100%</span>
+      </div>
+
+      <div class="extras">
+        <button class="extra" id="btnFav" type="button">
+          <svg class="ico heart" viewBox="0 0 24 24" data-icon="heart"></svg>
+          <span data-i18n="favorite">علاقه‌مندی</span>
+        </button>
+        <button class="extra" id="btnRemix" type="button">
+          <svg class="ico remix" viewBox="0 0 24 24" data-icon="remix"></svg>
+          <span data-i18n="remix">ریمیکس</span>
+        </button>
+        <button class="extra" id="btnLyrics" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="lyrics"></svg>
+          <span data-i18n="lyrics">متن</span>
+        </button>
+        <button class="extra" id="btnAddPlaylist" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="playlist"></svg>
+          <span data-i18n="playlists">پلی‌لیست</span>
+        </button>
+        <button class="extra" id="btnEq" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="eq"></svg>
+          <span id="eqLabel" data-i18n="eq">اکولایزر</span>
+        </button>
+        <button class="extra" id="btnEdit" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="edit"></svg>
+          <span data-i18n="edit">ویرایش</span>
+        </button>
+        <button class="extra" id="btnShare" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="share"></svg>
+          <span data-i18n="share">اشتراک</span>
+        </button>
+        <button class="extra" id="btnSpeed" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="speed"></svg>
+          <span id="speedLabel">1×</span>
+        </button>
+        <button class="extra" id="btnSleep" type="button">
+          <svg class="ico" viewBox="0 0 24 24" data-icon="moon"></svg>
+          <span id="sleepLabel" data-i18n="sleep">خواب</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="queuePanel" aria-hidden="true" data-i18n-aria="queue">
+    <div class="panel-scrim" data-close="queue"></div>
+    <div class="panel-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="queue">صف پخش</h3>
+        <button class="icon-btn glass" data-close="queue" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <ul class="queue-list" id="queueList"></ul>
+    </div>
+  </section>
+
+  <section class="panel" id="eqPanel" aria-hidden="true" data-i18n-aria="eq">
+    <div class="panel-scrim" data-close="eq"></div>
+    <div class="panel-sheet eq-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="eqEffects">اکولایزر و افکت</h3>
+        <button class="icon-btn glass" data-close="eq" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <div class="eq-presets" id="eqPresets"></div>
+      <div class="eq-bars" id="eqBars" aria-hidden="true"></div>
+      <div class="toggle-row">
+        <div>
+          <strong data-i18n="crossfade">کراس‌فید</strong>
+          <p data-i18n="crossfadeHint">محو نرم بین آهنگ‌ها</p>
+        </div>
+        <button class="switch" id="crossfadeSwitch" type="button" role="switch" aria-checked="false" data-i18n-aria="crossfade"></button>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong data-i18n="coverSpin">چرخش کاور</strong>
+          <p data-i18n="coverSpinHint">وینیل متحرک هنگام پخش</p>
+        </div>
+        <button class="switch on" id="spinSwitch" type="button" role="switch" aria-checked="true" data-i18n-aria="coverSpin"></button>
+      </div>
+      <div class="mood-block">
+        <strong data-i18n="moodTitle">حال‌وهوا</strong>
+        <p data-i18n="moodHint">تم رنگی پلیر</p>
+        <div class="mood-row" id="moodRow">
+          <button class="mood-chip on" data-mood="auto" type="button" data-i18n="moodAuto">خودکار</button>
+          <button class="mood-chip" data-mood="ocean" type="button" data-i18n="moodOcean">اقیانوس</button>
+          <button class="mood-chip" data-mood="sunset" type="button" data-i18n="moodSunset">غروب</button>
+          <button class="mood-chip" data-mood="violet" type="button" data-i18n="moodViolet">بنفش</button>
+          <button class="mood-chip" data-mood="mint" type="button" data-i18n="moodMint">نعنایی</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="panel" id="playlistPanel" aria-hidden="true" data-i18n-aria="playlistsTitle">
+    <div class="panel-scrim" data-close="playlists"></div>
+    <div class="panel-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="playlistsTitle">پلی‌لیست‌ها</h3>
+        <button class="icon-btn glass" data-close="playlists" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <form class="web-search" id="playlistCreateForm">
+        <input id="playlistNameInput" type="text" data-i18n-placeholder="playlistName" placeholder="نام پلی‌لیست" maxlength="60" autocomplete="off">
+        <button class="pill solid" type="submit" data-i18n="createPlaylist">ساخت</button>
+      </form>
+      <ul class="playlist-manager" id="playlistManagerList"></ul>
+    </div>
+  </section>
+
+  <section class="panel" id="pickPlaylistPanel" aria-hidden="true" data-i18n-aria="choosePlaylist">
+    <div class="panel-scrim" data-close="pickpl"></div>
+    <div class="panel-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="choosePlaylist">انتخاب پلی‌لیست</h3>
+        <button class="icon-btn glass" data-close="pickpl" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <button class="pill solid" id="pickCreatePlaylist" type="button" style="width:100%;justify-content:center;margin-bottom:12px" data-i18n="newPlaylist">پلی‌لیست جدید</button>
+      <ul class="add-options" id="pickPlaylistList" style="list-style:none;margin:0;padding:0;gap:10px;display:flex;flex-direction:column"></ul>
+    </div>
+  </section>
+
+  <section class="panel" id="addPanel" aria-hidden="true" data-i18n-aria="addMenu">
+    <div class="panel-scrim" data-close="add"></div>
+    <div class="panel-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="addMenu">افزودن آهنگ</h3>
+        <button class="icon-btn glass" data-close="add" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <div class="add-options">
+        <button class="add-option" id="addFromFiles" type="button">
+          <span class="add-ico"><svg viewBox="0 0 24 24" data-icon="folder"></svg></span>
+          <span>
+            <strong data-i18n="addFromFiles">از فایل‌های گوشی</strong>
+            <small data-i18n="addFromFilesHint">mp3، m4a و فایل‌های ذخیره‌شده</small>
+          </span>
+        </button>
+        <button class="add-option" id="addFromWeb" type="button">
+          <span class="add-ico"><svg viewBox="0 0 24 24" data-icon="globe"></svg></span>
+          <span>
+            <strong data-i18n="addFromWeb">جستجو در اینترنت</strong>
+            <small data-i18n="addFromWebHint">پیدا کن و داخل koolplayer ذخیره کن</small>
+          </span>
+        </button>
+        <button class="add-option" id="addFromTelegram" type="button">
+          <span class="add-ico tg"><svg viewBox="0 0 24 24" data-icon="telegram"></svg></span>
+          <span>
+            <strong data-i18n="addFromTelegram">انتخاب از تلگرام</strong>
+            <small data-i18n="addFromTelegramHint">تلگرام باز می‌شود؛ آهنگ را Share کن و اینجا ذخیره کن</small>
+          </span>
+        </button>
+      </div>
+      <p class="add-note" data-i18n="telegramNote">تلگرام باز می‌شود. روی فایل صوتی بزن → Share → Save to Files. وقتی برگشتی، انتخاب فایل خودکار باز می‌شود تا آهنگ داخل Kool Player ذخیره شود.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="webPanel" aria-hidden="true" data-i18n-aria="webSearch">
+    <div class="panel-scrim" data-close="web"></div>
+    <div class="panel-sheet web-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="webSearch">جستجوی اینترنتی</h3>
+        <button class="icon-btn glass" data-close="web" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <form class="web-search" id="webSearchForm">
+        <input id="webQuery" type="search" data-i18n-placeholder="webPlaceholder" placeholder="نام آهنگ یا خواننده…" enterkeyhint="search" autocomplete="off">
+        <button class="pill solid" id="webSearchBtn" type="submit" data-i18n="search">جستجو</button>
+      </form>
+      <p class="web-hint" data-i18n="webHint">از منابع آزاد اینترنت جستجو می‌شود و فایل داخل برنامه ذخیره می‌گردد.</p>
+      <ul class="web-results" id="webResults"></ul>
+    </div>
+  </section>
+
+
+  <section class="panel" id="lyricsPanel" aria-hidden="true" data-i18n-aria="lyrics">
+    <div class="panel-scrim" data-close="lyrics"></div>
+    <div class="panel-sheet lyrics-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="lyrics">متن آهنگ</h3>
+        <button class="icon-btn glass" data-close="lyrics" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <textarea id="lyricsInput" class="lyrics-input" rows="12" data-i18n-placeholder="lyricsPlaceholder" placeholder="متن آهنگ را اینجا بنویس یا بچسبان…"></textarea>
+      <button class="pill solid" id="lyricsSave" type="button" style="width:100%;justify-content:center;margin-top:12px" data-i18n="saveLyrics">ذخیره متن</button>
+    </div>
+  </section>
+
+  <section class="panel" id="editPanel" aria-hidden="true" data-i18n-aria="edit">
+    <div class="panel-scrim" data-close="edit"></div>
+    <div class="panel-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="editTrack">ویرایش آهنگ</h3>
+        <button class="icon-btn glass" data-close="edit" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <label class="field"><span data-i18n="fieldTitle">عنوان</span><input id="editTitle" type="text" maxlength="120" autocomplete="off"></label>
+      <label class="field"><span data-i18n="fieldArtist">خواننده</span><input id="editArtist" type="text" maxlength="120" autocomplete="off"></label>
+      <label class="field"><span data-i18n="fieldAlbum">آلبوم</span><input id="editAlbum" type="text" maxlength="120" autocomplete="off"></label>
+      <button class="pill solid" id="editSave" type="button" style="width:100%;justify-content:center;margin-top:14px" data-i18n="save">ذخیره</button>
+    </div>
+  </section>
+
+  <section class="install" id="installCard" hidden>
+    <button class="install-close" id="installClose" type="button" data-i18n-aria="close">×</button>
+    <div class="install-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" data-icon="note"></svg>
+    </div>
+    <div class="install-copy">
+      <strong data-i18n="installTitle">نصب تمام‌صفحه روی آیفون</strong>
+      <p data-i18n="installBody">برای محو شدن نوار آدرس Safari این برنامه را به صفحه اصلی اضافه کن.</p>
+      <ol>
+        <li data-i18n-html="installStep1">دکمه <b>Share</b> / اشتراک‌گذاری را بزن <span class="ios-share" aria-hidden="true"></span></li>
+        <li data-i18n-html="installStep2">گزینه <b>Add to Home Screen</b> را انتخاب کن</li>
+        <li data-i18n-html="installStep3">بعد از نصب، از آیکون koolplayer روی هوم‌اسکرین باز کن</li>
+      </ol>
+    </div>
+    <button class="pill solid install-btn" id="installHintBtn" type="button" data-i18n="gotIt">متوجه شدم</button>
+  </section>
+
+  <input type="file" id="fileInput" class="sr-only" multiple tabindex="-1" aria-hidden="true"
+    accept="audio/*,.mp3,.m4a,.m4b,.aac,.wav,.flac,.ogg,.oga,.opus,.aif,.aiff,.caf">
+
+  <script src="app.js"></script>
+</body>
+</html>
