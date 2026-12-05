@@ -168,6 +168,11 @@
       emptyTop: 'هنوز چیزی زیاد پخش نشده',
       playsCount: '{n} پخش',
       sortPlays: 'بیشترین پخش',
+      airpodsPaused: 'ایرپاد قطع شد — پخش متوقف شد',
+      airpodsResumed: 'ایرپاد وصل شد — پخش ادامه یافت',
+      queueReorder: 'برای جابه‌جایی، دستگیره ⋮⋮ را بکش یا ▲▼ را بزن',
+      moveUp: 'بالا',
+      moveDown: 'پایین',
     },
     en: {
       tagline: 'Your personal player',
@@ -333,6 +338,11 @@
       emptyTop: 'Nothing heavily played yet',
       playsCount: '{n} plays',
       sortPlays: 'Most played',
+      airpodsPaused: 'AirPods disconnected — paused',
+      airpodsResumed: 'AirPods connected — resumed',
+      queueReorder: 'Drag ⋮⋮ or tap ▲▼ to reorder',
+      moveUp: 'Move up',
+      moveDown: 'Move down',
     },
   };
 
@@ -615,7 +625,13 @@
   audio.preload = 'auto';
   audio.setAttribute('playsinline', 'true');
   audio.setAttribute('webkit-playsinline', 'true');
+  audio.setAttribute('x-webkit-airplay', 'allow');
+  try { audio.disableRemotePlayback = false; } catch {}
   audio.crossOrigin = 'anonymous';
+
+  let wantPlaying = false;
+  let userPaused = false;
+  let airpodsWasPlaying = false;
   let currentUrl = null;
   let bigCoverUrl = null;
 
@@ -1464,10 +1480,14 @@
       return;
     }
     if (audio.paused) {
+      userPaused = false;
+      wantPlaying = true;
       ensureAudioGraph();
       setVolume(userVolumeTarget());
       audio.play().catch(() => toast(t('playFailed')));
     } else {
+      userPaused = true;
+      wantPlaying = false;
       audio.pause();
     }
   }
@@ -1932,7 +1952,8 @@
   }
 
   function renderQueue() {
-    const ids = player.queue.length ? player.queue : visibleIds;
+    const ids = player.queue.length ? player.queue : visibleIds.slice();
+    if (!player.queue.length && ids.length) player.queue = ids.slice();
     if (!ids.length) {
       $('queueList').innerHTML = `<li class="nomatch">${t('queueEmpty')}</li>`;
       return;
@@ -1942,14 +1963,20 @@
       if (!m) return '';
       const url = thumbUrl(m);
       const active = id === player.currentId ? ' active' : '';
-      return `<li>
+      return `<li class="queue-row" data-qrow data-qid="${id}">
+        <button class="queue-handle" data-qhandle type="button" aria-label="${esc(t('queueReorder'))}">⋮⋮</button>
         <button class="queue-item${active}" data-qid="${id}" type="button">
           <span class="n">${i + 1}</span>
           <div class="thumb">${url ? `<img alt="" src="${url}">` : `<svg viewBox="0 0 24 24"><path d="${ICONS.note}"/></svg>`}</div>
           <div class="meta"><div class="t">${esc(m.title)}</div><div class="s">${esc(m.artist || m.fileName)}</div></div>
         </button>
+        <div class="queue-moves">
+          <button class="queue-move" data-qmove="-1" data-qid="${id}" type="button" aria-label="${esc(t('moveUp'))}" ${i === 0 ? 'disabled' : ''}>▲</button>
+          <button class="queue-move" data-qmove="1" data-qid="${id}" type="button" aria-label="${esc(t('moveDown'))}" ${i === ids.length - 1 ? 'disabled' : ''}>▼</button>
+        </div>
       </li>`;
     }).join('');
+    bindQueueReorder();
   }
 
   function resizeViz() {
@@ -2069,8 +2096,9 @@
 
   async function buildLockArtwork(m) {
     const fallback = [
-      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ];
     const src = bigCoverUrl || thumbUrl(m);
     if (!src) return fallback;
@@ -2140,23 +2168,183 @@
       try { ms.setActionHandler(action, fn); } catch {}
     };
     on('play', () => {
+      userPaused = false;
+      wantPlaying = true;
       ensureAudioGraph();
       setVolume(userVolumeTarget());
       audio.play().catch(() => {});
+      updatePlayUI();
+      syncPositionState();
     });
-    on('pause', () => audio.pause());
-    on('previoustrack', playPrev);
-    on('nexttrack', () => playNext(false));
+    on('pause', () => {
+      userPaused = true;
+      wantPlaying = false;
+      audio.pause();
+      updatePlayUI();
+      syncPositionState();
+    });
+    on('previoustrack', () => { playPrev(); });
+    on('nexttrack', () => { playNext(false); });
     on('seekbackward', (d) => {
-      audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10));
+      skipBy(-(d.seekOffset || 15));
     });
     on('seekforward', (d) => {
-      const max = isFinite(audio.duration) ? audio.duration : Infinity;
-      audio.currentTime = Math.min(max, audio.currentTime + (d.seekOffset || 10));
+      skipBy(d.seekOffset || 15);
     });
     on('seekto', (d) => {
-      if (isFinite(d.seekTime)) audio.currentTime = d.seekTime;
+      if (d && isFinite(d.seekTime)) {
+        audio.currentTime = d.seekTime;
+        updateProgress();
+      }
     });
+    on('stop', () => {
+      userPaused = true;
+      wantPlaying = false;
+      audio.pause();
+      audio.currentTime = 0;
+      updatePlayUI();
+      syncPositionState();
+    });
+  }
+
+  function setupAirPodsRouteWatch() {
+    // Track intentional play intent for lock screen + headphone route changes.
+    audio.addEventListener('play', () => {
+      wantPlaying = true;
+      userPaused = false;
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+      const m = metaById(player.currentId);
+      if (m) updateMediaSessionMeta(m);
+      syncPositionState();
+    });
+    audio.addEventListener('pause', () => {
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+      syncPositionState();
+    });
+
+    // AirPods / headphone disconnect usually auto-pauses on iOS.
+    // Remember intent and resume when a device comes back.
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+      navigator.mediaDevices.addEventListener('devicechange', () => {
+        setTimeout(async () => {
+          try {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            const hasAudioOut = devices.some((d) => d.kind === 'audiooutput');
+            if (!hasAudioOut) return;
+          } catch {}
+          if (wantPlaying && !userPaused && audio.paused && audio.src && !isSilentSrc() && player.currentId) {
+            ensureAudioGraph();
+            setVolume(userVolumeTarget());
+            try {
+              await audio.play();
+              toast(t('airpodsResumed'));
+            } catch {}
+          }
+        }, 500);
+      });
+    }
+
+    // Detect route-loss pause (iOS pauses without a user tap).
+    let lastPauseAt = 0;
+    audio.addEventListener('pause', () => {
+      lastPauseAt = Date.now();
+      if (userPaused) return;
+      if (wantPlaying && player.currentId) {
+        airpodsWasPlaying = true;
+        // Soft notice; don't spam if user intentionally paused via OS briefly.
+        setTimeout(() => {
+          if (audio.paused && wantPlaying && !userPaused && airpodsWasPlaying) {
+            toast(t('airpodsPaused'));
+            airpodsWasPlaying = false;
+          }
+        }, 700);
+      }
+    });
+  }
+
+  function reorderQueue(fromIndex, toIndex) {
+    if (!player.queue.length) player.queue = visibleIds.slice();
+    const q = player.queue.slice();
+    if (fromIndex < 0 || toIndex < 0 || fromIndex >= q.length || toIndex >= q.length) return;
+    if (fromIndex === toIndex) return;
+    const [item] = q.splice(fromIndex, 1);
+    q.splice(toIndex, 0, item);
+    player.queue = q;
+    if (player.currentId) {
+      const idx = q.indexOf(player.currentId);
+      player.index = idx >= 0 ? idx : player.index;
+    }
+    renderQueue();
+  }
+
+  function moveQueueItem(id, dir) {
+    if (!player.queue.length) player.queue = visibleIds.slice();
+    const i = player.queue.indexOf(id);
+    if (i < 0) return;
+    reorderQueue(i, i + dir);
+  }
+
+  function bindQueueReorder() {
+    const list = $('queueList');
+    if (!list || list.dataset.reorderBound === '1') return;
+    list.dataset.reorderBound = '1';
+
+    list.addEventListener('click', (e) => {
+      const up = e.target.closest('[data-qmove]');
+      if (!up) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const id = up.dataset.qid;
+      const dir = Number(up.dataset.qmove);
+      moveQueueItem(id, dir);
+    });
+
+    let dragId = null;
+    let dragEl = null;
+
+    list.addEventListener('pointerdown', (e) => {
+      const handle = e.target.closest('[data-qhandle]');
+      if (!handle) return;
+      const row = handle.closest('[data-qrow]');
+      if (!row) return;
+      e.preventDefault();
+      dragId = row.dataset.qid;
+      dragEl = row;
+      row.classList.add('dragging');
+      handle.setPointerCapture?.(e.pointerId);
+    });
+
+    list.addEventListener('pointermove', (e) => {
+      if (!dragId || !dragEl) return;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const over = el && el.closest('[data-qrow]');
+      if (!over || over === dragEl) return;
+      const rows = [...list.querySelectorAll('[data-qrow]')];
+      const from = rows.indexOf(dragEl);
+      const to = rows.indexOf(over);
+      if (from < 0 || to < 0) return;
+      if (from < to) over.after(dragEl);
+      else over.before(dragEl);
+    });
+
+    const endDrag = () => {
+      if (!dragId || !dragEl) return;
+      dragEl.classList.remove('dragging');
+      const rows = [...list.querySelectorAll('[data-qrow]')];
+      const ids = rows.map((r) => r.dataset.qid).filter(Boolean);
+      if (ids.length) {
+        player.queue = ids;
+        if (player.currentId) {
+          const idx = ids.indexOf(player.currentId);
+          if (idx >= 0) player.index = idx;
+        }
+      }
+      dragId = null;
+      dragEl = null;
+      renderQueue();
+    };
+    list.addEventListener('pointerup', endDrag);
+    list.addEventListener('pointercancel', endDrag);
   }
 
 
@@ -2400,7 +2588,8 @@
     });
 
     $('queueList').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-qid]');
+      if (e.target.closest('[data-qmove],[data-qhandle]')) return;
+      const btn = e.target.closest('button.queue-item[data-qid]');
       if (!btn) return;
       playTrack(btn.dataset.qid, player.queue.length ? player.queue : visibleIds);
       closePanel('queue');
@@ -2636,13 +2825,19 @@
       }
     });
     const keepPlayingInBackground = () => {
-      // Never pause on minimize. Re-assert play() so iOS keeps the session.
-      if (!audio.paused && audio.src) {
+      // Keep Now Playing + audio alive when the screen locks / app minimizes.
+      if (wantPlaying && !userPaused && audio.src && !isSilentSrc()) {
         const p = audio.play();
         if (p && p.catch) p.catch(() => {});
       }
       if (actx && actx.state === 'suspended' && !NATIVE_AUDIO_ONLY) {
         actx.resume().catch(() => {});
+      }
+      const m = metaById(player.currentId);
+      if (m) updateMediaSessionMeta(m);
+      syncPositionState();
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = (!audio.paused) ? 'playing' : 'paused';
       }
     };
     document.addEventListener('visibilitychange', () => {
@@ -2706,6 +2901,7 @@
     applySettingsUI();
     applyUserVolume();
     setupMediaSession();
+    setupAirPodsRouteWatch();
     bindEvents();
     setupFullscreenInstall();
     $('langBtn')?.addEventListener('click', () => setLang(lang === 'fa' ? 'en' : 'fa'));
