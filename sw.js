@@ -1,4 +1,4 @@
-const CACHE = 'koolplayer-shell-v10';
+const CACHE = 'koolplayer-shell-v12';
 const SHELL = [
   './',
   './index.html',

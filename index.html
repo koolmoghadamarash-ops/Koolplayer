@@ -56,6 +56,9 @@
           <button class="icon-btn glass" id="btnPlaylistsOpen" type="button" data-i18n-aria="playlists">
             <svg viewBox="0 0 24 24" data-icon="playlist"></svg>
           </button>
+          <button class="icon-btn glass" id="btnMixOpenTop" type="button" data-i18n-aria="mixStudio">
+            <svg viewBox="0 0 24 24" data-icon="mix"></svg>
+          </button>
           <button class="pill solid compact-add" id="importBtn" type="button">
             <svg class="ico sm" viewBox="0 0 24 24" data-icon="plus"></svg>
             <span data-i18n="add">افزودن</span>
@@ -86,6 +89,10 @@
           <button class="pill ghost" id="btnEqOpen" type="button">
             <svg class="ico sm" viewBox="0 0 24 24" data-icon="eq"></svg>
             <span id="eqChipLabel" data-i18n="eq">اکولایزر</span>
+          </button>
+          <button class="pill ghost" id="btnMixOpen" type="button">
+            <svg class="ico sm" viewBox="0 0 24 24" data-icon="mix"></svg>
+            <span data-i18n="mixStudio">میکس خون</span>
           </button>
           <button class="pill ghost" id="shufflePlay" type="button">
             <svg class="ico sm" viewBox="0 0 24 24" data-icon="shuffle"></svg>
@@ -298,6 +305,82 @@
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="panel" id="mixPanel" aria-hidden="true" data-i18n-aria="mixStudio">
+    <div class="panel-scrim" data-close="mix"></div>
+    <div class="panel-sheet mix-sheet">
+      <div class="panel-head">
+        <h3 data-i18n="mixStudio">میکس خون</h3>
+        <button class="icon-btn glass" data-close="mix" type="button" data-i18n-aria="close">
+          <svg viewBox="0 0 24 24" data-icon="close"></svg>
+        </button>
+      </div>
+      <p class="mix-lead" data-i18n="mixLead">از لیست پایین روی آهنگ‌ها بزن تا به میکس اضافه شوند، بعد پخش یا ذخیره کن.</p>
+
+      <label class="field mix-name-field">
+        <span data-i18n="mixName">نام میکس</span>
+        <input id="mixNameInput" type="text" maxlength="80" autocomplete="off" data-i18n-placeholder="mixNamePlaceholder" placeholder="مثلاً شب جمعه">
+      </label>
+
+      <div class="mix-fade-row">
+        <div>
+          <strong data-i18n="mixFade">مدت کراس‌فید</strong>
+          <p data-i18n="mixFadeHint">محو نرم بین دو آهنگ در میکس</p>
+        </div>
+        <div class="mix-fade-ctrl" dir="ltr">
+          <input type="range" id="mixFadeRange" min="2" max="12" step="1" value="6" aria-label="Crossfade">
+          <span class="mix-fade-val" id="mixFadeVal">6s</span>
+        </div>
+      </div>
+
+      <div class="mix-quick">
+        <button class="pill ghost" id="mixAddAllBtn" type="button" data-i18n="mixAddAll">افزودن همه</button>
+        <button class="pill ghost" id="mixAddQueueBtn" type="button" data-i18n="mixAddQueue">از صف فعلی</button>
+        <button class="pill ghost" id="mixAddFavBtn" type="button" data-i18n="mixAddFav">علاقه‌مندی‌ها</button>
+      </div>
+
+      <div class="mix-actions">
+        <button class="pill solid" id="mixPlayBtn" type="button">
+          <svg class="ico sm" viewBox="0 0 24 24" data-icon="play"></svg>
+          <span data-i18n="mixPlay">پخش میکس</span>
+        </button>
+        <button class="pill ghost" id="mixSaveBtn" type="button">
+          <svg class="ico sm" viewBox="0 0 24 24" data-icon="playlist"></svg>
+          <span data-i18n="mixSave">ذخیره میکس</span>
+        </button>
+        <button class="pill ghost" id="mixClearBtn" type="button" data-i18n="mixClear">پاک کردن</button>
+      </div>
+
+      <div class="mix-cols">
+        <div class="mix-col">
+          <div class="mix-col-head">
+            <h4 data-i18n="mixLibrary">کتابخانه</h4>
+            <span class="mix-count" id="mixLibCount"></span>
+          </div>
+          <label class="search mix-search">
+            <svg viewBox="0 0 24 24" data-icon="search"></svg>
+            <input id="mixSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو…" autocomplete="off">
+          </label>
+          <ul class="mix-pick-list" id="mixPickList"></ul>
+        </div>
+        <div class="mix-col">
+          <div class="mix-col-head">
+            <h4 data-i18n="mixTracks">ترتیب میکس</h4>
+            <span class="mix-count" id="mixTrackCount"></span>
+          </div>
+          <p class="queue-hint" data-i18n="mixReorder">برای جابه‌جایی ▲▼ را بزن</p>
+          <ul class="mix-track-list" id="mixTrackList"></ul>
+        </div>
+      </div>
+
+      <div class="mix-saved">
+        <div class="mix-col-head">
+          <h4 data-i18n="mixSaved">میکس‌های ذخیره‌شده</h4>
+        </div>
+        <ul class="mix-saved-list" id="mixSavedList"></ul>
+      </div>
+    </div>
+  </section>
 
   <section class="panel" id="playlistPanel" aria-hidden="true" data-i18n-aria="playlistsTitle">
     <div class="panel-scrim" data-close="playlists"></div>

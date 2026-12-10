@@ -173,6 +173,39 @@
       queueReorder: 'برای جابه‌جایی، دستگیره ⋮⋮ را بکش یا ▲▼ را بزن',
       moveUp: 'بالا',
       moveDown: 'پایین',
+      mixStudio: 'میکس خون',
+      mixLead: 'از لیست پایین روی آهنگ‌ها بزن تا به میکس اضافه شوند، بعد پخش یا ذخیره کن.',
+      mixName: 'نام میکس',
+      mixNamePlaceholder: 'مثلاً شب جمعه',
+      mixFade: 'مدت کراس‌فید',
+      mixFadeHint: 'محو نرم بین دو آهنگ در میکس',
+      mixPlay: 'پخش میکس',
+      mixSave: 'ذخیره میکس',
+      mixClear: 'پاک کردن',
+      mixLibrary: 'کتابخانه',
+      mixTracks: 'ترتیب میکس',
+      mixReorder: 'برای جابه‌جایی ▲▼ را بزن',
+      mixSaved: 'میکس‌های ذخیره‌شده',
+      mixNeedTracks: 'حداقل ۲ آهنگ انتخاب کن',
+      mixNeedName: 'یک نام برای میکس بنویس',
+      mixSavedOk: 'میکس ذخیره شد',
+      mixDeleted: 'میکس حذف شد',
+      mixPlaying: 'میکس در حال پخش است',
+      mixEmptySaved: 'هنوز میکسی ذخیره نکردی',
+      mixEmptyDraft: 'روی آهنگ‌های کتابخانه بزن یا «افزودن همه» را بزن',
+      mixEmptyLibrary: 'اول از صفحه اصلی آهنگ اضافه کن، بعد برگرد اینجا',
+      mixLoaded: 'میکس بارگذاری شد',
+      mixPlaySaved: 'پخش',
+      mixLoad: 'ویرایش',
+      mixDelete: 'حذف',
+      mixAdd: 'افزودن',
+      mixRemove: 'حذف از میکس',
+      mixAddAll: 'افزودن همه',
+      mixAddQueue: 'از صف فعلی',
+      mixAddFav: 'علاقه‌مندی‌ها',
+      mixAddedN: '{n} آهنگ به میکس اضافه شد',
+      mixSaveFail: 'ذخیره میکس ممکن نشد',
+      mixDefaultName: 'میکس من',
     },
     en: {
       tagline: 'Your personal player',
@@ -343,6 +376,39 @@
       queueReorder: 'Drag ⋮⋮ or tap ▲▼ to reorder',
       moveUp: 'Move up',
       moveDown: 'Move down',
+      mixStudio: 'Blood Mix',
+      mixLead: 'Tap tracks below to add them, then play or save the mix.',
+      mixName: 'Mix name',
+      mixNamePlaceholder: 'e.g. Friday night',
+      mixFade: 'Crossfade length',
+      mixFadeHint: 'Soft blend between mix tracks',
+      mixPlay: 'Play mix',
+      mixSave: 'Save mix',
+      mixClear: 'Clear',
+      mixLibrary: 'Library',
+      mixTracks: 'Mix order',
+      mixReorder: 'Use ▲▼ to reorder',
+      mixSaved: 'Saved mixes',
+      mixNeedTracks: 'Select at least 2 tracks',
+      mixNeedName: 'Give your mix a name',
+      mixSavedOk: 'Mix saved',
+      mixDeleted: 'Mix deleted',
+      mixPlaying: 'Mix is playing',
+      mixEmptySaved: 'No saved mixes yet',
+      mixEmptyDraft: 'Tap library tracks or use Add all',
+      mixEmptyLibrary: 'Add songs from the home screen first, then come back',
+      mixLoaded: 'Mix loaded',
+      mixPlaySaved: 'Play',
+      mixLoad: 'Edit',
+      mixDelete: 'Delete',
+      mixAdd: 'Add',
+      mixRemove: 'Remove from mix',
+      mixAddAll: 'Add all',
+      mixAddQueue: 'From queue',
+      mixAddFav: 'Favorites',
+      mixAddedN: '{n} tracks added to mix',
+      mixSaveFail: 'Could not save mix',
+      mixDefaultName: 'My mix',
     },
   };
 
@@ -442,6 +508,7 @@
     globe: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z',
     telegram: 'M9.78 15.46 9.5 18.5c.4 0 .57-.17.78-.37l1.87-1.8 3.88 2.85c.71.39 1.22.19 1.41-.66l2.55-12.01c.23-.98-.35-1.36-1.03-1.12L4.37 9.7c-.96.38-.95.9-.17 1.14l4.26 1.33 9.9-6.23c.47-.29.9-.13.55.18',
     playlist: 'M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v2H3v-2zm13.5-4.5L14 14v5.5a2.5 2.5 0 1 0 1.5-2.3V11l4-1.5v1z',
+    mix: 'M7 4v2H4v2h3v2h2V8h3V6H9V4H7zm8 2v2h5v2h-5v2h-2V4h2zm-9 8v2H3v2h3v2h2v-2h4v-2H8v-2H6zm9 1v2h2v5h2v-5h2v-2h-6z',
     volume: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
     volumeOff: 'M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z',
     lyrics: 'M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
@@ -569,12 +636,13 @@
 
   const DB_NAME = 'pulse-music';
   const dbReady = new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 2);
+    const req = indexedDB.open(DB_NAME, 3);
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('playlists')) db.createObjectStore('playlists', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('mixes')) db.createObjectStore('mixes', { keyPath: 'id' });
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -582,6 +650,76 @@
 
   let playlists = [];
   let playlistPickTrackId = null;
+  let mixes = [];
+  const MIXES_LS_KEY = 'pulse.mixes.v1';
+  const mixDraft = {
+    id: null,
+    name: '',
+    trackIds: [],
+    fadeSec: 6,
+  };
+  let mixModeActive = false;
+  let mixBlending = false;
+  let mixSecondary = null;
+  let mixSecondaryUrl = null;
+
+  function readMixesFromLocal() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(MIXES_LS_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeMixesToLocal(list) {
+    try {
+      localStorage.setItem(MIXES_LS_KEY, JSON.stringify(list || []));
+    } catch {}
+  }
+
+  async function persistMixRecord(mx) {
+    try {
+      await dbPut('mixes', mx);
+    } catch (err) {
+      console.warn('mix idb put failed', err);
+      const list = readMixesFromLocal().filter((x) => x.id !== mx.id);
+      list.push(mx);
+      writeMixesToLocal(list);
+    }
+  }
+
+  async function removeMixRecord(id) {
+    try {
+      await dbDelete('mixes', id);
+    } catch (err) {
+      console.warn('mix idb delete failed', err);
+    }
+    writeMixesToLocal(readMixesFromLocal().filter((x) => x.id !== id));
+  }
+
+  async function loadAllMixes() {
+    let fromDb = [];
+    try {
+      fromDb = ((await dbAll('mixes')) || []).map((m) => ({
+        ...m,
+        trackIds: Array.isArray(m.trackIds) ? m.trackIds : [],
+        fadeSec: Math.max(2, Math.min(12, Number(m.fadeSec) || 6)),
+      }));
+    } catch {
+      fromDb = [];
+    }
+    const fromLs = readMixesFromLocal().map((m) => ({
+      ...m,
+      trackIds: Array.isArray(m.trackIds) ? m.trackIds : [],
+      fadeSec: Math.max(2, Math.min(12, Number(m.fadeSec) || 6)),
+    }));
+    const map = new Map();
+    [...fromLs, ...fromDb].forEach((m) => {
+      if (m && m.id) map.set(m.id, m);
+    });
+    return [...map.values()];
+  }
 
   function isIOSLike() {
     const ua = navigator.userAgent || '';
@@ -1425,11 +1563,149 @@
     return q[i];
   }
 
+  function mixFadeSeconds() {
+    const n = Number(mixDraft.fadeSec) || 6;
+    return Math.max(2, Math.min(12, n));
+  }
+
+  function ensureMixSecondary() {
+    if (mixSecondary) return mixSecondary;
+    const a = new Audio();
+    a.preload = 'auto';
+    a.setAttribute('playsinline', 'true');
+    a.setAttribute('webkit-playsinline', 'true');
+    a.setAttribute('x-webkit-airplay', 'allow');
+    try { a.disableRemotePlayback = false; } catch {}
+    mixSecondary = a;
+    return a;
+  }
+
+  function stopMixSecondary() {
+    if (!mixSecondary) return;
+    try { mixSecondary.pause(); } catch {}
+    mixSecondary.removeAttribute('src');
+    try { mixSecondary.load(); } catch {}
+    if (mixSecondaryUrl) {
+      URL.revokeObjectURL(mixSecondaryUrl);
+      mixSecondaryUrl = null;
+    }
+  }
+
+  function animateVolumes(fromA, toA, fromB, toB, ms, onFrame) {
+    const t0 = performance.now();
+    return new Promise((resolve) => {
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / Math.max(1, ms));
+        const a = fromA + (toA - fromA) * p;
+        const b = fromB + (toB - fromB) * p;
+        if (onFrame) onFrame(a, b);
+        if (p < 1) requestAnimationFrame(step);
+        else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  async function loadTrackIntoElement(el, id) {
+    const meta = metaById(id);
+    if (!meta) throw new Error('missing meta');
+    let rec = null;
+    try { rec = await dbGet('blobs', id); } catch {}
+    if (rec && rec.file) {
+      const url = URL.createObjectURL(rec.file);
+      el.src = url;
+      el.playbackRate = settings.speed;
+      return { url, remote: false };
+    }
+    if (meta.remoteUrl) {
+      el.src = meta.remoteUrl;
+      el.playbackRate = settings.speed;
+      return { url: null, remote: true };
+    }
+    throw new Error('missing file');
+  }
+
+  async function startMixCrossfade() {
+    if (!mixModeActive || mixBlending || fading || audio.paused) return;
+    if (settings.repeat === 'one') return;
+    const nextId = pickNext(true);
+    if (!nextId || nextId === player.currentId) return;
+    const fadeSec = mixFadeSeconds();
+    const left = (isFinite(audio.duration) ? audio.duration : 0) - (audio.currentTime || 0);
+    if (left <= 0) return;
+
+    mixBlending = true;
+    fading = true;
+    const token = ++player.token;
+    const targetVol = userVolumeTarget();
+    const sec = ensureMixSecondary();
+
+    try {
+      if (mixSecondaryUrl) {
+        URL.revokeObjectURL(mixSecondaryUrl);
+        mixSecondaryUrl = null;
+      }
+      const loaded = await loadTrackIntoElement(sec, nextId);
+      if (loaded.url) mixSecondaryUrl = loaded.url;
+      if (token !== player.token) return;
+      sec.volume = 0;
+      sec.currentTime = 0;
+      await sec.play();
+      const ms = Math.max(400, Math.min(fadeSec * 1000, left * 1000));
+      await animateVolumes(audio.volume, 0, 0, targetVol, ms, (a, b) => {
+        audio.volume = a;
+        sec.volume = b;
+      });
+      if (token !== player.token) return;
+
+      // Hand off secondary → primary without a gap.
+      audio.pause();
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = mixSecondaryUrl;
+      mixSecondaryUrl = null;
+      audio.src = sec.src;
+      audio.playbackRate = settings.speed;
+      audio.currentTime = Math.max(0, sec.currentTime || 0);
+      audio.volume = targetVol;
+      setVolume(targetVol);
+      stopMixSecondary();
+
+      player.currentId = nextId;
+      player.index = player.queue.indexOf(nextId);
+      settings.lastId = nextId;
+      settings.lastTime = audio.currentTime || 0;
+      persistSettings();
+      rememberPlayed(nextId);
+      refreshNowPlaying();
+      wantPlaying = true;
+      userPaused = false;
+      await audio.play();
+    } catch (err) {
+      console.warn('mix crossfade failed', err);
+      stopMixSecondary();
+      setVolume(targetVol);
+      playNext(true);
+    } finally {
+      mixBlending = false;
+      fading = false;
+    }
+  }
+
   function maybeCrossfade() {
-    if (!settings.crossfade || fading || audio.paused) return;
+    if (fading || mixBlending || audio.paused) return;
     if (!isFinite(audio.duration) || audio.duration < 8) return;
+    if (settings.repeat === 'one') return;
     const left = audio.duration - audio.currentTime;
-    if (left > 0 && left < 1.2 && settings.repeat !== 'one') {
+    if (!(left > 0)) return;
+
+    if (mixModeActive) {
+      const windowSec = mixFadeSeconds();
+      if (left < windowSec + 0.15) startMixCrossfade();
+      return;
+    }
+
+    if (!settings.crossfade) return;
+    if (left < 1.2) {
       fading = true;
       fadeTo(0, Math.max(200, left * 1000)).then(() => {
         fading = false;
@@ -1601,6 +1877,7 @@
       pickpl: 'pickPlaylistPanel',
       lyrics: 'lyricsPanel',
       edit: 'editPanel',
+      mix: 'mixPanel',
     })[name];
   }
 
@@ -1611,11 +1888,13 @@
     if (name === 'eq') renderEqUI();
     if (name === 'playlists') renderPlaylistManager();
     if (name === 'pickpl') renderPickPlaylist();
-    if (name === 'web' || name === 'add' || name === 'playlists' || name === 'pickpl' || name === 'lyrics' || name === 'edit' || name === 'eq') applyStaticI18n();
+    if (name === 'mix') renderMixStudio();
+    if (name === 'web' || name === 'add' || name === 'playlists' || name === 'pickpl' || name === 'lyrics' || name === 'edit' || name === 'eq' || name === 'mix') applyStaticI18n();
     if (name === 'lyrics') prepareLyricsPanel();
     if (name === 'edit') prepareEditPanel();
     if (name === 'eq') renderMoodUI();
     if (name === 'web') setTimeout(() => $('webQuery')?.focus(), 250);
+    if (name === 'mix') setTimeout(() => $('mixNameInput')?.focus(), 250);
     const install = $('installCard');
     if (install && !install.hidden) {
       install.dataset.wasOpen = '1';
@@ -1688,6 +1967,251 @@
     await savePlaylist(pl);
     if (settings.filter === `pl:${playlistId}`) renderList();
     toast(t('removedFromPlaylist'));
+  }
+
+  function mixById(id) {
+    return mixes.find((m) => m.id === id) || null;
+  }
+
+  function syncMixDraftFromInputs() {
+    const nameEl = $('mixNameInput');
+    const fadeEl = $('mixFadeRange');
+    if (nameEl) mixDraft.name = nameEl.value || '';
+    if (fadeEl) mixDraft.fadeSec = Number(fadeEl.value) || 6;
+    const val = $('mixFadeVal');
+    if (val) val.textContent = `${mixFadeSeconds()}s`;
+  }
+
+  function renderMixStudio() {
+    const nameEl = $('mixNameInput');
+    const fadeEl = $('mixFadeRange');
+    if (nameEl && document.activeElement !== nameEl) nameEl.value = mixDraft.name || '';
+    if (fadeEl) fadeEl.value = String(mixFadeSeconds());
+    const val = $('mixFadeVal');
+    if (val) val.textContent = `${mixFadeSeconds()}s`;
+    renderMixPickList();
+    renderMixTrackList();
+    renderMixSavedList();
+  }
+
+  function renderMixPickList() {
+    const host = $('mixPickList');
+    if (!host) return;
+    const q = (($('mixSearch')?.value || '').trim().toLowerCase());
+    let items = sortedLibrary();
+    if (q) {
+      items = items.filter((m) =>
+        `${m.title} ${m.artist || ''} ${m.album || ''}`.toLowerCase().includes(q));
+    }
+    const count = $('mixLibCount');
+    if (count) count.textContent = String(items.length);
+    if (!library.length) {
+      host.innerHTML = `<li class="mix-empty">${esc(t('mixEmptyLibrary'))}</li>`;
+      return;
+    }
+    if (!items.length) {
+      host.innerHTML = `<li class="mix-empty">${esc(t('noResults'))}</li>`;
+      return;
+    }
+    host.innerHTML = items.map((m) => {
+      const on = mixDraft.trackIds.includes(m.id);
+      const cover = thumbUrl(m);
+      return `<li>
+        <button class="mix-pick-item${on ? ' on' : ''}" type="button" data-mix-toggle="${esc(m.id)}" aria-pressed="${on ? 'true' : 'false'}">
+          <span class="mix-thumb">${cover ? `<img alt="" src="${cover}">` : `<svg viewBox="0 0 24 24"><path d="${ICONS.note}"/></svg>`}</span>
+          <span class="t"><strong>${esc(m.title)}</strong><small>${esc(m.artist || t('unknownArtist'))}</small></span>
+          <span class="mix-plus">${on ? '✓' : '+'}</span>
+        </button>
+      </li>`;
+    }).join('');
+  }
+
+  function renderMixTrackList() {
+    const host = $('mixTrackList');
+    if (!host) return;
+    const ids = mixDraft.trackIds.filter((id) => metaById(id));
+    mixDraft.trackIds = ids;
+    const count = $('mixTrackCount');
+    if (count) count.textContent = String(ids.length);
+    if (!ids.length) {
+      host.innerHTML = `<li class="mix-empty">${esc(t('mixEmptyDraft'))}</li>`;
+      return;
+    }
+    host.innerHTML = ids.map((id, i) => {
+      const m = metaById(id);
+      const cover = thumbUrl(m);
+      return `<li class="mix-track-item" data-mix-id="${esc(id)}">
+        <span class="mix-thumb">${cover ? `<img alt="" src="${cover}">` : `<svg viewBox="0 0 24 24"><path d="${ICONS.note}"/></svg>`}</span>
+        <span class="t"><strong>${esc(m.title)}</strong><small>${esc(m.artist || t('unknownArtist'))} · ${fmt(m.duration)}</small></span>
+        <div class="mix-moves">
+          <button class="mix-move" type="button" data-mix-up="${esc(id)}" ${i === 0 ? 'disabled' : ''} aria-label="${esc(t('moveUp'))}">▲</button>
+          <button class="mix-move" type="button" data-mix-down="${esc(id)}" ${i === ids.length - 1 ? 'disabled' : ''} aria-label="${esc(t('moveDown'))}">▼</button>
+        </div>
+        <button class="mix-remove" type="button" data-mix-remove="${esc(id)}" aria-label="${esc(t('mixRemove'))}">×</button>
+      </li>`;
+    }).join('');
+  }
+
+  function renderMixSavedList() {
+    const host = $('mixSavedList');
+    if (!host) return;
+    if (!mixes.length) {
+      host.innerHTML = `<li class="mix-empty">${esc(t('mixEmptySaved'))}</li>`;
+      return;
+    }
+    const sorted = mixes.slice().sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+    host.innerHTML = sorted.map((mx) => {
+      const n = (mx.trackIds || []).length;
+      return `<li>
+        <div class="mix-saved-item">
+          <span class="t"><strong>${esc(mx.name)}</strong><small>${n} · ${mx.fadeSec || 6}s</small></span>
+          <div class="mix-saved-actions">
+            <button class="pill ghost" type="button" data-mix-play-saved="${esc(mx.id)}">${esc(t('mixPlaySaved'))}</button>
+            <button class="pill ghost" type="button" data-mix-load="${esc(mx.id)}">${esc(t('mixLoad'))}</button>
+            <button class="pill ghost" type="button" data-mix-del="${esc(mx.id)}">${esc(t('mixDelete'))}</button>
+          </div>
+        </div>
+      </li>`;
+    }).join('');
+  }
+
+  function toggleMixTrack(id) {
+    if (!id) return;
+    const i = mixDraft.trackIds.indexOf(id);
+    if (i >= 0) mixDraft.trackIds.splice(i, 1);
+    else mixDraft.trackIds.push(id);
+    renderMixPickList();
+    renderMixTrackList();
+  }
+
+  function moveMixTrack(id, dir) {
+    const i = mixDraft.trackIds.indexOf(id);
+    if (i < 0) return;
+    const j = i + dir;
+    if (j < 0 || j >= mixDraft.trackIds.length) return;
+    const tmp = mixDraft.trackIds[i];
+    mixDraft.trackIds[i] = mixDraft.trackIds[j];
+    mixDraft.trackIds[j] = tmp;
+    renderMixTrackList();
+  }
+
+  function clearMixDraft() {
+    mixDraft.id = null;
+    mixDraft.name = '';
+    mixDraft.trackIds = [];
+    mixDraft.fadeSec = 6;
+    renderMixStudio();
+  }
+
+  function loadMixIntoDraft(id) {
+    const mx = mixById(id);
+    if (!mx) return;
+    mixDraft.id = mx.id;
+    mixDraft.name = mx.name || '';
+    mixDraft.trackIds = (mx.trackIds || []).filter((tid) => metaById(tid));
+    mixDraft.fadeSec = mx.fadeSec || 6;
+    renderMixStudio();
+    toast(t('mixLoaded'));
+  }
+
+  function addIdsToMix(ids) {
+    let added = 0;
+    (ids || []).forEach((id) => {
+      if (!metaById(id)) return;
+      if (!mixDraft.trackIds.includes(id)) {
+        mixDraft.trackIds.push(id);
+        added += 1;
+      }
+    });
+    renderMixPickList();
+    renderMixTrackList();
+    if (added) toast(t('mixAddedN', { n: added.toLocaleString(localeTag()) }));
+    else if (!(ids || []).length) toast(t('mixNeedTracks'));
+    return added;
+  }
+
+  async function saveCurrentMix() {
+    syncMixDraftFromInputs();
+    let name = (mixDraft.name || '').trim();
+    if (!name) {
+      name = `${t('mixDefaultName')} ${mixes.length + 1}`;
+      mixDraft.name = name;
+      if ($('mixNameInput')) $('mixNameInput').value = name;
+    }
+    if (mixDraft.trackIds.length < 2) {
+      toast(t('mixNeedTracks'));
+      return;
+    }
+    const now = Date.now();
+    const mx = {
+      id: mixDraft.id || uid(),
+      name,
+      trackIds: mixDraft.trackIds.slice(),
+      fadeSec: mixFadeSeconds(),
+      createdAt: mixDraft.id ? (mixById(mixDraft.id)?.createdAt || now) : now,
+      updatedAt: now,
+    };
+    try {
+      await persistMixRecord(mx);
+      const i = mixes.findIndex((x) => x.id === mx.id);
+      if (i >= 0) mixes[i] = mx;
+      else mixes.push(mx);
+      writeMixesToLocal(mixes);
+      mixDraft.id = mx.id;
+      renderMixSavedList();
+      toast(t('mixSavedOk'));
+    } catch (err) {
+      console.error(err);
+      toast(t('mixSaveFail'));
+    }
+  }
+
+  async function deleteMix(id) {
+    const mx = mixById(id);
+    if (!mx) return;
+    if (!confirm(`${t('mixDelete')}: ${mx.name}?`)) return;
+    await removeMixRecord(id);
+    mixes = mixes.filter((x) => x.id !== id);
+    writeMixesToLocal(mixes);
+    if (mixDraft.id === id) mixDraft.id = null;
+    renderMixSavedList();
+    toast(t('mixDeleted'));
+  }
+
+  async function playMixFromIds(ids, fadeSec) {
+    const trackIds = (ids || []).filter((id) => metaById(id));
+    if (trackIds.length < 2) {
+      toast(t('mixNeedTracks'));
+      return;
+    }
+    mixDraft.trackIds = trackIds.slice();
+    if (fadeSec) mixDraft.fadeSec = fadeSec;
+    mixModeActive = true;
+    settings.crossfade = true;
+    settings.shuffle = false;
+    settings.repeat = 'all';
+    persistSettings();
+    applySettingsUI();
+    stopMixSecondary();
+    closePanel('mix');
+    await playTrack(trackIds[0], trackIds);
+    openSheet();
+    toast(t('mixPlaying'));
+  }
+
+  async function playCurrentMixDraft() {
+    syncMixDraftFromInputs();
+    await playMixFromIds(mixDraft.trackIds, mixFadeSeconds());
+  }
+
+  async function playSavedMix(id) {
+    const mx = mixById(id);
+    if (!mx) return;
+    mixDraft.id = mx.id;
+    mixDraft.name = mx.name || '';
+    mixDraft.trackIds = (mx.trackIds || []).slice();
+    mixDraft.fadeSec = mx.fadeSec || 6;
+    await playMixFromIds(mixDraft.trackIds, mixDraft.fadeSec);
   }
 
   function renderPlaylistChips() {
@@ -2545,6 +3069,8 @@
 
     $('playAll').addEventListener('click', () => {
       if (!visibleIds.length) return;
+      mixModeActive = false;
+      stopMixSecondary();
       const start = settings.shuffle
         ? visibleIds[Math.floor(Math.random() * visibleIds.length)]
         : visibleIds[0];
@@ -2554,6 +3080,54 @@
 
     $('btnEqOpen').addEventListener('click', () => openPanel('eq'));
     $('btnEq').addEventListener('click', () => openPanel('eq'));
+    const openMix = () => openPanel('mix');
+    $('btnMixOpen')?.addEventListener('click', openMix);
+    $('btnMixOpenTop')?.addEventListener('click', openMix);
+    $('mixFadeRange')?.addEventListener('input', () => {
+      mixDraft.fadeSec = Number($('mixFadeRange').value) || 6;
+      const val = $('mixFadeVal');
+      if (val) val.textContent = `${mixFadeSeconds()}s`;
+    });
+    $('mixNameInput')?.addEventListener('input', () => {
+      mixDraft.name = $('mixNameInput').value || '';
+    });
+    $('mixSearch')?.addEventListener('input', () => renderMixPickList());
+    $('mixPickList')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mix-toggle]');
+      if (!btn) return;
+      toggleMixTrack(btn.dataset.mixToggle);
+    });
+    $('mixTrackList')?.addEventListener('click', (e) => {
+      const up = e.target.closest('[data-mix-up]');
+      if (up) { moveMixTrack(up.dataset.mixUp, -1); return; }
+      const down = e.target.closest('[data-mix-down]');
+      if (down) { moveMixTrack(down.dataset.mixDown, 1); return; }
+      const rem = e.target.closest('[data-mix-remove]');
+      if (rem) { toggleMixTrack(rem.dataset.mixRemove); }
+    });
+    $('mixAddAllBtn')?.addEventListener('click', () => {
+      addIdsToMix(sortedLibrary().map((m) => m.id));
+    });
+    $('mixAddQueueBtn')?.addEventListener('click', () => {
+      const ids = (player.queue && player.queue.length)
+        ? player.queue
+        : visibleIds;
+      addIdsToMix(ids);
+    });
+    $('mixAddFavBtn')?.addEventListener('click', () => {
+      addIdsToMix(library.filter((m) => m.favorite).map((m) => m.id));
+    });
+    $('mixPlayBtn')?.addEventListener('click', () => playCurrentMixDraft());
+    $('mixSaveBtn')?.addEventListener('click', () => saveCurrentMix());
+    $('mixClearBtn')?.addEventListener('click', () => clearMixDraft());
+    $('mixSavedList')?.addEventListener('click', (e) => {
+      const play = e.target.closest('[data-mix-play-saved]');
+      if (play) { playSavedMix(play.dataset.mixPlaySaved); return; }
+      const load = e.target.closest('[data-mix-load]');
+      if (load) { loadMixIntoDraft(load.dataset.mixLoad); return; }
+      const del = e.target.closest('[data-mix-del]');
+      if (del) { deleteMix(del.dataset.mixDel); }
+    });
     $('btnQueue').addEventListener('click', () => openPanel('queue'));
     $('miniQueue').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2609,6 +3183,8 @@
         else deleteTrack(id);
         return;
       }
+      mixModeActive = false;
+      stopMixSecondary();
       playTrack(id, visibleIds);
     });
 
@@ -2637,6 +3213,8 @@
     $('vizHit').addEventListener('click', cycleViz);
     $('shufflePlay')?.addEventListener('click', () => {
       if (!visibleIds.length) return;
+      mixModeActive = false;
+      stopMixSecondary();
       settings.shuffle = true;
       persistSettings();
       applySettingsUI();
@@ -2782,7 +3360,7 @@
       updateProgress();
     });
     audio.addEventListener('ended', () => {
-      if (settings.crossfade && fading) return;
+      if ((settings.crossfade || mixModeActive) && (fading || mixBlending)) return;
       playNext(true);
     });
     audio.addEventListener('error', () => {
@@ -2817,6 +3395,7 @@
         closePanel('pickpl');
         closePanel('lyrics');
         closePanel('edit');
+        closePanel('mix');
         closeSheet();
       }
       if (e.code === 'Space' && !e.target.closest('input, textarea, button')) {
@@ -2917,6 +3496,7 @@
         ...p,
         trackIds: Array.isArray(p.trackIds) ? p.trackIds : [],
       }));
+      mixes = await loadAllMixes();
       if (!(['all', 'fav', 'remix', 'recent'].includes(settings.filter) || String(settings.filter).startsWith('pl:'))) {
         settings.filter = 'all';
       }
